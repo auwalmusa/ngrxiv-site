@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NigeriaRxiv: a preprint server for Nigerian research</title>
+<meta name="description" content="NigeriaRxiv is a free, open preprint server for research from Nigeria and about Nigeria's challenges. Launching in 2027. A working demonstration is available now.">
+<link rel="canonical" href="https://ngrxiv.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NigeriaRxiv">
+<meta property="og:title" content="NigeriaRxiv: a preprint server for Nigerian research">
+<meta property="og:description" content="Free to post, free to read. Find Nigerian research as soon as it is written, connect with the people doing it, and use it to solve Nigeria's problems. Launching in 2027.">
+<meta property="og:url" content="https://ngrxiv.org/">
+<meta name="theme-color" content="#00452A">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-ext-500.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-ext-600.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --primary:#007345;--primary-hover:#005C37;--primary-pressed:#00452A;--on-primary:#FDFDFD;--subtle:#E6F5EE;
+  --brand-800:#00452A;--text:#171717;--text-2:#5C5C5C;--canvas:#FDFDFD;--muted-bg:#F5F5F5;
+  --divider:#EBEBEB;--border:#D1D1D1;--border-strong:#7B7B7B;--focus:#008751;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:1rem;line-height:1.5rem}
+body{display:flex;flex-direction:column;min-height:100vh}
+main{width:100%;flex:1 0 auto}
+.nowrap{white-space:nowrap}
+a{color:var(--primary)}a:hover{color:var(--primary-hover)}a:active{color:var(--primary-pressed)}
+strong,b{font-weight:600}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--text);color:var(--canvas);padding:8px 12px;z-index:10}
+.skip:focus{left:8px;top:8px}
+.wrap{max-width:75rem;margin:0 auto;padding-left:1.5rem;padding-right:1.5rem}
+h1{margin:0;font-size:2.5rem;line-height:3rem;font-weight:600;max-width:46rem}
+h2{margin:0;font-size:1.5rem;line-height:2rem;font-weight:600}
+h3{margin:0;font-size:1.125rem;line-height:1.5rem;font-weight:600}
+p{margin:0}
+
+.strip{background:var(--brand-800);color:var(--subtle);font-size:.875rem;line-height:1.25rem}
+.strip .wrap{padding-top:.45rem;padding-bottom:.45rem}
+.site-header{border-bottom:3px solid var(--primary)}
+.header-row{padding-top:1.1rem;padding-bottom:1.1rem}
+.wordmark{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--text)}
+.wordmark:hover{color:var(--text)}
+.wm{font-size:2rem;line-height:2.5rem;font-weight:600}
+.rxiv{color:var(--primary)}
+.tagline{font-size:.875rem;line-height:1.25rem;color:var(--text-2)}
+
+main{padding-top:2.5rem;padding-bottom:3.5rem;display:flex;flex-direction:column;gap:3rem}
+.hero{display:flex;flex-direction:column;gap:1.25rem}
+.overline{font-size:.75rem;line-height:1rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.lead{font-size:1.25rem;line-height:1.875rem;max-width:42rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.25rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:0 1.1rem;border:1px solid var(--primary);border-radius:2px;background:var(--primary);color:var(--on-primary);font-weight:500;line-height:1.25rem;text-decoration:none}
+.btn:hover{background:var(--primary-hover);border-color:var(--primary-hover);color:var(--on-primary)}
+.btn:active{background:var(--primary-pressed)}
+.btn-secondary{background:var(--canvas);color:var(--primary)}
+.btn-secondary:hover{background:var(--subtle);color:var(--primary-hover)}
+.note{font-size:.875rem;line-height:1.25rem;color:var(--text-2);max-width:42rem}
+
+section{display:flex;flex-direction:column;gap:1rem}
+.section-head{border-bottom:1px solid var(--text);padding-bottom:.5rem}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:1rem}
+.card{border:1px solid var(--border);padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.5rem}
+.card p{color:var(--text-2)}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.step{border-top:3px solid var(--border);padding-top:.75rem;display:flex;flex-direction:column;gap:.35rem}
+.step.done{border-top-color:var(--primary)}
+.step .when{font-size:.75rem;line-height:1rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.step.done .when{color:var(--primary)}
+.step p{color:var(--text-2)}
+
+.pilot{border:1px solid var(--primary);background:var(--subtle);padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:.75rem}
+.pilot ul{margin:0;padding-left:1.25rem}
+.pilot li+li{margin-top:.25rem}
+.about p{max-width:42rem}
+
+.site-footer{background:var(--brand-800);color:var(--subtle);font-size:.875rem;line-height:1.5rem}
+.site-footer .wrap{padding-top:1.75rem;padding-bottom:1.75rem;display:flex;flex-direction:column;gap:.5rem}
+.site-footer strong{color:var(--canvas);font-size:1.125rem}
+.site-footer a{color:var(--subtle)}
+.site-footer a:hover{color:var(--canvas)}
+
+@media (max-width:40rem){
+  .wrap{padding-left:1rem;padding-right:1rem}
+  h1{font-size:2rem;line-height:2.5rem}
+  .lead{font-size:1.125rem;line-height:1.75rem}
+  main{padding-top:1.75rem;gap:2.5rem}
+  .pilot{padding:1.1rem 1.1rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<div class="strip"><div class="wrap">Launching in 2027. NigeriaRxiv is not yet accepting submissions.</div></div>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="wordmark" href="/"><span class="wm">Nigeria<span class="rxiv">Rxiv</span></span><span class="tagline">A preprint server for Nigerian research</span></a>
+</div>
+</header>
+
+<main id="content" class="wrap">
+
+<div class="hero">
+<p class="overline">Coming in 2027</p>
+<h1>Nigerian research, shared as soon as it is written</h1>
+<p class="lead">NigeriaRxiv will let anyone find Nigerian research early, connect with the people doing it, and use it to solve Nigeria's problems.</p>
+<div class="actions">
+<a class="btn" href="https://auwalmusa.github.io/nigeriarxiv-demo/">See the working demonstration</a>
+<a class="btn btn-secondary" href="#pilot">Join the pilot</a>
+</div>
+<p class="note">The demonstration shows how NigeriaRxiv will work. Its records are samples, not real preprints.</p>
+</div>
+
+<section aria-labelledby="offer">
+<div class="section-head"><h2 id="offer">What NigeriaRxiv will offer</h2></div>
+<ul class="cards">
+<li class="card"><h3>Free to post, free to read</h3><p>No fees for authors or readers. Preprints are openly licensed, with CC BY 4.0 as the default.</p></li>
+<li class="card"><h3>Organised around Nigeria's challenges</h3><p>Browse by discipline, or by national challenge, from electricity and energy to maternal and child health.</p></li>
+<li class="card"><h3>Screened before posting</h3><p>Moderators check each submission for scope and basic standards. Preprints are not peer reviewed, and every one carries a clear notice saying so.</p></li>
+<li class="card"><h3>Open to collaboration</h3><p>Authors can say what they need, such as partners, data or field sites, so that others can help.</p></li>
+<li class="card"><h3>A DOI for every preprint</h3><p>Each preprint will receive a permanent DOI and link to its authors' ORCID iDs, so the work can be cited and tracked.</p></li>
+<li class="card"><h3>Built on open source</h3><p>NigeriaRxiv runs on Open Preprint Systems from the Public Knowledge Project, and shares its records openly through <span class="nowrap">OAI-PMH</span>.</p></li>
+</ul>
+</section>
+
+<section aria-labelledby="progress">
+<div class="section-head"><h2 id="progress">Where things stand</h2></div>
+<ol class="steps">
+<li class="step done"><span class="when">December 2026</span><h3>Working demonstration</h3><p>The design and main features can be tried online now.</p></li>
+<li class="step"><span class="when">Early 2027</span><h3>Invitation-only pilot</h3><p>A small group of researchers posts the first preprints and helps shape the service.</p></li>
+<li class="step"><span class="when">2027</span><h3>Public launch</h3><p>NigeriaRxiv opens to all, and only once every preprint can receive a DOI.</p></li>
+</ol>
+</section>
+
+<section id="pilot" class="pilot" aria-labelledby="pilot-h">
+<h2 id="pilot-h">Join the pilot</h2>
+<p>We are looking for:</p>
+<ul>
+<li>researchers at Nigerian universities and research institutes who would like to post one of the first preprints</li>
+<li>experienced researchers willing to serve as moderators for their discipline</li>
+<li>institutions and funders interested in supporting or hosting the service</li>
+</ul>
+<p>Write to <a href="mailto:auwal@auwalmusa.com?subject=NigeriaRxiv%20pilot">auwal@auwalmusa.com</a> with your name, institution and discipline.</p>
+</section>
+
+<section class="about" aria-labelledby="about">
+<div class="section-head"><h2 id="about">About NigeriaRxiv</h2></div>
+<p>A preprint is a complete research paper shared publicly before peer review. Posting one lets researchers share results months earlier, establish priority, and receive comments that improve the final paper.</p>
+<p>NigeriaRxiv is an independent initiative founded by Dr Auwal Muhammad Musa, CChem MRSC. It is not a government service and is not affiliated with any government agency.</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+<div class="wrap">
+<strong>NigeriaRxiv</strong>
+<span>A preprint server for Nigerian research. Contact: <a href="mailto:auwal@auwalmusa.com">auwal@auwalmusa.com</a></span>
+<span>An independent initiative. Built on Open Preprint Systems (Public Knowledge Project).</span>
+</div>
+</footer>
+</body>
+</html>
